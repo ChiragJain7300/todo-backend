@@ -13,10 +13,10 @@ async function bootstrap() {
     })
   );
   app.enableCors({
-    origin: "http://localhost:3000",
+    origin: "*",
     credentials: true,
   });
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT || 3000, "0.0.0.0");
   console.log(`Server running on ${process.env.PORT ?? 3000}`);
 }
 // eslint-disable-next-line @typescript-eslint/no-floating-promises
